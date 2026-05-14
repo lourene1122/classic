@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Hotel - Luxury Hotel Management</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <span>Classic Hotel</span>
+                </div>
+
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="nav-link active">Home</a></li>
+                        <li><a href="hotels.html" class="nav-link">Hotels</a></li>
+                        <li><a href="rooms.html" class="nav-link">Rooms</a></li>
+                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    
+                    <button class="notification-badge" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    
+                    <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+                    
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">WELCOME TO CLASSIC HOTEL</h1>
+            <p class="hero-subtitle">Experience Luxury Beyond Expectations</p>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <form class="search-form" id="searchForm">
+                    <div class="form-group">
+                        <label class="form-label" for="destination">Destination</label>
+                        <input 
+                            type="text" 
+                            id="destination" 
+                            class="form-input" 
+                            placeholder="Enter city or hotel"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="checkin">Check-in</label>
+                        <input 
+                            type="date" 
+                            id="checkin" 
+                            class="form-input"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="checkout">Check-out</label>
+                        <input 
+                            type="date" 
+                            id="checkout" 
+                            class="form-input"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="guests">Guests</label>
+                        <select id="guests" class="form-input">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5+">5+ Guests</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </form>
+            </div>
+            
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                <a href="hotels.html" class="btn btn-secondary">
+                    <i class="fas fa-hotel"></i>
+                    Explore Hotels
+                </a>
+                <a href="booking.html" class="btn btn-outline">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Hotels Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Featured Hotels</h2>
+            <p class="section-subtitle">Discover our handpicked selection of luxury accommodations</p>
+            
+            <div class="grid grid-cols-3">
+                <!-- Hotel Card 1 -->
+                <div class="card">
+                    <img src="images/KCC.jfif" alt="Grand Palace Hotel" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Grand Palace Hotel</h3>
+                        <p class="card-description">Experience unparalleled luxury in the heart of the city with stunning views and world-class amenities.</p>
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">299,000 FRW<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">Kicukiro District, Kigali City</div>
+                            </div>
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span style="color: var(--text-secondary); margin-left: 0.5rem;">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel Card 2 -->
+                <div class="card">
+                    <img src="images/📍 kicukiro.jfif" alt="Sea View Resort" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Sea View Resort</h3>
+                        <p class="card-description">Relax and unwind at our beachfront paradise with pristine sands and crystal-clear waters.</p>
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">399,000 FRW<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">Kicukiro District, Kigali City</div>
+                            </div>
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span style="color: var(--text-secondary); margin-left: 0.5rem;">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel Card 3 -->
+                <div class="card">
+                    <img src="images/Rwanda 🇷🇼.jfif" alt="Mountain Lodge" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Mountain Lodge</h3>
+                        <p class="card-description">Escape to our mountain retreat where adventure meets luxury in perfect harmony.</p>
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">259,000 FRW<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">Kicukiro District, Kigali City</div>
+                            </div>
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span style="color: var(--text-secondary); margin-left: 0.5rem;">4.2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="hotels.html" class="btn btn-primary">
+                    View All Hotels
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section class="section" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title">Special Offers</h2>
+            <p class="section-subtitle">Take advantage of our exclusive deals and packages</p>
+            
+            <div class="grid grid-cols-2">
+                <!-- Promotion 1 -->
+                <div class="card" style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark)); color: white;">
+                    <div class="card-content">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-percentage" style="font-size: 1.25rem;"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Summer Sale</h3>
+                                <p style="opacity: 0.9;">Save up to 30% on selected hotels</p>
+                            </div>
+                        </div>
+                        <p style="margin-bottom: 1rem; opacity: 0.8;">Book your summer getaway and enjoy incredible savings at our partner hotels worldwide.</p>
+                        <button class="btn btn-secondary" style="border-color: white; color: white;">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Promotion 2 -->
+                <div class="card" style="background: linear-gradient(135deg, var(--green), var(--green-dark)); color: white;">
+                    <div class="card-content">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-gift" style="font-size: 1.25rem;"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Loyalty Rewards</h3>
+                                <p style="opacity: 0.9;">Earn points with every stay</p>
+                            </div>
+                        </div>
+                        <p style="margin-bottom: 1rem; opacity: 0.8;">Join our loyalty program and enjoy exclusive benefits, room upgrades, and member-only rates.</p>
+                        <button class="btn btn-secondary" style="border-color: white; color: white;">
+                            Join Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">What Our Guests Say</h2>
+            <p class="section-subtitle">Real experiences from real travelers</p>
+            
+            <div class="grid grid-cols-3">
+                <!-- Review 1 -->
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-rating" style="margin-bottom: 1rem;">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p style="margin-bottom: 1rem; font-style: italic;">"Absolutely phenomenal experience! The staff went above and beyond to make our stay memorable."</p>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <img src="https://picsum.photos/seed/user1/50/50.jpg" alt="Sarah Johnson" style="width: 40px; height: 40px; border-radius: 50%;">
+                            <div>
+                                <div style="font-weight: 600;">Sarah Johnson</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">Grand Palace Hotel</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-rating" style="margin-bottom: 1rem;">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p style="margin-bottom: 1rem; font-style: italic;">"Beautiful location, excellent service, and the food was outstanding. Will definitely return!"</p>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <img src="https://picsum.photos/seed/user2/50/50.jpg" alt="Michael Chen" style="width: 40px; height: 40px; border-radius: 50%;">
+                            <div>
+                                <div style="font-weight: 600;">Michael Chen</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">Sea View Resort</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-rating" style="margin-bottom: 1rem;">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p style="margin-bottom: 1rem; font-style: italic;">"Perfect mountain getaway! The views were breathtaking and the spa treatments were incredible."</p>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <img src="https://picsum.photos/seed/user3/50/50.jpg" alt="Emma Davis" style="width: 40px; height: 40px; border-radius: 50%;">
+                            <div>
+                                <div style="font-weight: 600;">Emma Davis</div>
+                                <div style="font-size: 0.875rem; color: var(--text-secondary);">Mountain Lodge</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <span>Classic Hotel</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Experience luxury beyond expectations at our world-class hotels and resorts.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Browse Hotels</a></li>
+                        <li><a href="rooms.html">Room Types</a></li>
+                        <li><a href="booking.html">Make a Reservation</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Hotel Management</a></li>
+                        <li><a href="#">Room Booking</a></li>
+                        <li><a href="#">Event Planning</a></li>
+                        <li><a href="#">Concierge Services</a></li>
+                        <li><a href="#">Loyalty Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +250 796334636</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> info@classichotel.rw</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> Kicukiro District, Kigali City, Rwanda</li>
+                        <li><i class="fas fa-clock" style="margin-right: 0.5rem;"></i> 24/7 Customer Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Classic Hotel. All rights reserved. | <a href="#" style="color: var(--primary-blue);">Privacy Policy</a> | <a href="#" style="color: var(--primary-blue);">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

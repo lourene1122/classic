@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Classic Hotel Management</title>
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Panel: Branding -->
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-brand-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="auth-brand-text">
+                    <h1>Classic Hotel</h1>
+                    <span>HOTEL MANAGEMENT</span>
+                </div>
+            </div>
+
+            <h2 class="auth-title">Join our luxury network</h2>
+            <p class="auth-subtitle">
+                Create your account and access powerful tools to manage your hospitality business with excellence and precision.
+            </p>
+
+            <div class="auth-features">
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <span class="auth-feature-text">Quick and easy setup in minutes</span>
+                </div>
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <span class="auth-feature-text">Secure and reliable platform</span>
+                </div>
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <span class="auth-feature-text">24/7 customer support</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Signup Form -->
+        <div class="auth-right">
+            <!-- Logo (mobile) -->
+            <div class="auth-mobile-logo">
+                <div class="auth-brand-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h4>Classic Hotel</h4>
+            </div>
+
+            <!-- SIGNUP FORM -->
+            <form class="auth-form active" id="signupForm">
+                <h2 class="auth-form-title">Create account</h2>
+                <p class="auth-form-subtitle">Set up your hotel management access</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="auth-input-group">
+                        <label class="auth-label" for="firstName">First Name</label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            class="auth-input" 
+                            placeholder="Victoria"
+                            required
+                        >
+                    </div>
+                    <div class="auth-input-group">
+                        <label class="auth-label" for="lastName">Last Name</label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            class="auth-input" 
+                            placeholder="Hale"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="signupEmail">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="signupEmail" 
+                        class="auth-input" 
+                        placeholder="you@classichotel.com"
+                        required
+                    >
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="phone">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        class="auth-input" 
+                        placeholder="+1 (555) 123-4567"
+                        required
+                    >
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="role">Role</label>
+                    <select id="role" class="auth-input" required>
+                        <option value="">Select your role</option>
+                        <option value="general-manager">General Manager</option>
+                        <option value="front-desk">Front Desk Manager</option>
+                        <option value="operations">Operations Manager</option>
+                        <option value="finance">Finance Manager</option>
+                        <option value="housekeeping">Housekeeping Manager</option>
+                        <option value="sales">Sales & Marketing</option>
+                        <option value="it">IT Administrator</option>
+                    </select>
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="hotelName">Hotel/Company Name</label>
+                    <input 
+                        type="text" 
+                        id="hotelName" 
+                        class="auth-input" 
+                        placeholder="Your hotel or company name"
+                        required
+                    >
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="signupPassword">Password</label>
+                    <div class="auth-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="signupPassword" 
+                            class="auth-input" 
+                            placeholder="Min. 8 characters"
+                            required
+                        >
+                        <button type="button" class="auth-toggle-password" onclick="togglePassword('signupPassword', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="confirmPassword">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        class="auth-input" 
+                        placeholder="Repeat your password"
+                        required
+                    >
+                </div>
+
+                <div id="signupError" class="auth-error"></div>
+                <div id="signupSuccess" class="auth-success">Account created successfully! Redirecting to login...</div>
+
+                <div class="auth-checkbox-group">
+                    <label class="auth-checkbox-label">
+                        <input type="checkbox" id="agreeTerms" required> 
+                        I agree to the <a href="#" style="color: var(--primary-blue);">Terms of Service</a> and <a href="#" style="color: var(--primary-blue);">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <div class="auth-checkbox-group">
+                    <label class="auth-checkbox-label">
+                        <input type="checkbox" id="newsletter"> 
+                        Send me updates and offers
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-btn" id="signupBtn">
+                    <i class="fas fa-user-plus" style="margin-right: 8px;"></i>
+                    Create Account
+                </button>
+
+                <div class="auth-divider">or</div>
+
+                <div class="auth-social-buttons">
+                    <button type="button" class="auth-social-btn" onclick="socialSignup('google')">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button type="button" class="auth-social-btn" onclick="socialSignup('microsoft')">
+                        <i class="fab fa-microsoft"></i>
+                        Microsoft
+                    </button>
+                </div>
+
+                <div class="auth-switch">
+                    Already have an account?
+                    <a href="login.html" class="auth-link">Sign in</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

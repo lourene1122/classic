@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels - Classic Hotel Management</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <span>Classic Hotel</span>
+                </div>
+
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="hotels.html" class="nav-link active">Hotels</a></li>
+                        <li><a href="rooms.html" class="nav-link">Rooms</a></li>
+                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    
+                    <button class="notification-badge" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    
+                    <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+                    
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="height: 40vh; min-height: 300px; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/Rwanda 🇷🇼.jfif') center/cover;">
+        <div class="hero-content">
+            <h1 class="hero-title">Find Your Perfect Hotel</h1>
+            <p class="hero-subtitle">Discover luxury accommodations in Rwanda</p>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="section" style="background-color: var(--bg-secondary); padding: 2rem 0;">
+        <div class="container">
+            <form class="search-form" id="hotelSearchForm" style="grid-template-columns: 2fr 1fr 1fr 1fr auto;">
+                <div class="form-group">
+                    <label class="form-label" for="searchDestination">Destination</label>
+                    <input 
+                        type="text" 
+                        id="searchDestination" 
+                        class="form-input" 
+                        placeholder="City, hotel, or destination"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="checkinDate">Check-in</label>
+                    <input 
+                        type="date" 
+                        id="checkinDate" 
+                        class="form-input"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="checkoutDate">Check-out</label>
+                    <input 
+                        type="date" 
+                        id="checkoutDate" 
+                        class="form-input"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="guestCount">Guests</label>
+                    <select id="guestCount" class="form-input">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5+">5+ Guests</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Filters and Results Section -->
+    <section class="section">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 280px 1fr; gap: 2rem;">
+                
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem;">Filters</h3>
+                            
+                            <!-- Price Range Filter -->
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-primary);">Price Range</h4>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="price" value="0-100"> <span>Under 100,000 FRW</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="price" value="100-200"> <span>100,000 - 200,000 FRW</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="price" value="200-300"> <span>200,000 - 300,000 FRW</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="price" value="300+"> <span>300,000+ FRW</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Star Rating Filter -->
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-primary);">Star Rating</h4>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="rating" value="5"> 
+                                        <span class="card-rating" style="margin: 0;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="rating" value="4"> 
+                                        <span class="card-rating" style="margin: 0;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="rating" value="3"> 
+                                        <span class="card-rating" style="margin: 0;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Amenities Filter -->
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-primary);">Amenities</h4>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="amenity" value="wifi"> <span>Free WiFi</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="amenity" value="parking"> <span>Free Parking</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="amenity" value="pool"> <span>Swimming Pool</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="amenity" value="gym"> <span>Fitness Center</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="amenity" value="spa"> <span>Spa & Wellness</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="amenity" value="restaurant"> <span>Restaurant</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Hotel Type Filter -->
+                            <div>
+                                <h4 style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-primary);">Hotel Type</h4>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="type" value="luxury"> <span>Luxury</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="type" value="business"> <span>Business</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="type" value="resort"> <span>Resort</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="type" value="boutique"> <span>Boutique</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="applyFilters()">
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Hotel Results -->
+                <main class="hotel-results">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <div>
+                            <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Available Hotels</h2>
+                            <p style="color: var(--text-secondary);">Showing <span id="hotelCount">12</span> hotels</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <label style="color: var(--text-secondary);">Sort by:</label>
+                            <select class="form-input" style="width: 150px;" onchange="sortHotels(this.value)">
+                                <option value="recommended">Recommended</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Guest Rating</option>
+                                <option value="distance">Distance</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Grid -->
+                    <div class="grid grid-cols-2" id="hotelGrid">
+                        <!-- Hotel Card 1 - Kigali Marriott Hotel -->
+                        <div class="card">
+                            <img src="images/KCC.jfif" alt="Kigali Marriott Hotel" class="card-image">
+                            <div class="card-content">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 class="card-title">Kigali Marriott Hotel</h3>
+                                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">
+                                            <i class="fas fa-map-marker-alt" style="margin-right: 0.25rem;"></i>
+                                            Kigali City, Rwanda
+                                        </p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div class="card-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--text-secondary);">5.0 (428)</span>
+                                    </div>
+                                </div>
+                                
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                                    Luxury hotel in the heart of Kigali offering elegant rooms, world-class dining, and exceptional service with stunning city views.
+                                </p>
+                                
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                                    </span>
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-parking" style="margin-right: 0.25rem;"></i>Parking
+                                    </span>
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-swimming-pool" style="margin-right: 0.25rem;"></i>Pool
+                                    </span>
+                                </div>
+                                
+                                <div class="card-footer">
+                                    <div>
+                                        <div class="card-price">450,000 FRW<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                        <div style="color: var(--green); font-size: 0.875rem;">
+                                            <i class="fas fa-check-circle" style="margin-right: 0.25rem;"></i>Free cancellation
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-outline btn-sm" onclick="viewHotelDetails('kigali-marriott')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <a href="booking.html?hotel=kigali-marriott" class="btn btn-primary btn-sm">
+                                            Book Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel Card 2 - Serena Hotel Kigali -->
+                        <div class="card">
+                            <img src="images/📍 kicukiro.jfif" alt="Serena Hotel Kigali" class="card-image">
+                            <div class="card-content">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 class="card-title">Serena Hotel Kigali</h3>
+                                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">
+                                            <i class="fas fa-map-marker-alt" style="margin-right: 0.25rem;"></i>
+                                            Kiyovu, Kigali
+                                        </p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div class="card-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--text-secondary);">4.8 (312)</span>
+                                    </div>
+                                </div>
+                                
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                                    Elegant 5-star hotel offering luxurious accommodations, fine dining, and panoramic views of Kigali's hills and cityscape.
+                                </p>
+                                
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-utensils" style="margin-right: 0.25rem;"></i>Restaurant
+                                    </span>
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-spa" style="margin-right: 0.25rem;"></i>Spa
+                                    </span>
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-dumbbell" style="margin-right: 0.25rem;"></i>Fitness
+                                    </span>
+                                </div>
+                                
+                                <div class="card-footer">
+                                    <div>
+                                        <div class="card-price">380,000 FRW<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                        <div style="color: var(--green); font-size: 0.875rem;">
+                                            <i class="fas fa-check-circle" style="margin-right: 0.25rem;"></i>Free cancellation
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-outline btn-sm" onclick="viewHotelDetails('serena-kigali')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <a href="booking.html?hotel=serena-kigali" class="btn btn-primary btn-sm">
+                                            Book Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel Card 3 - Radisson Blu Hotel Kigali -->
+                        <div class="card">
+                            <img src="images/Radisson - Rwanda.jfif" alt="Radisson Blu Hotel Kigali" class="card-image">
+                            <div class="card-content">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 class="card-title">Radisson Blu Hotel Kigali</h3>
+                                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">
+                                            <i class="fas fa-map-marker-alt" style="margin-right: 0.25rem;"></i>
+                                            Nyarutarama, Kigali
+                                        </p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div class="card-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--text-secondary);">4.2 (267)</span>
+                                    </div>
+                                </div>
+                                
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                                    Modern hotel with contemporary design, featuring outdoor pool, fitness center, and easy access to Kigali Convention Center.
+                                </p>
+                                
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-swimming-pool" style="margin-right: 0.25rem;"></i>Pool
+                                    </span>
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                                    </span>
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-utensils" style="margin-right: 0.25rem;"></i>Restaurant
+                                    </span>
+                                </div>
+                                
+                                <div class="card-footer">
+                                    <div>
+                                        <div class="card-price">320,000 FRW<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                        <div style="color: var(--green); font-size: 0.875rem;">
+                                            <i class="fas fa-check-circle" style="margin-right: 0.25rem;"></i>Free cancellation
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-outline btn-sm" onclick="viewHotelDetails('radisson-blu-kigali')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <a href="booking.html?hotel=radisson-blu-kigali" class="btn btn-primary btn-sm">
+                                            Book Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel Card 4 - Hotel des Mille Collines -->
+                        <div class="card">
+                            <img src="images/Rwanda 🇷🇼.jfif" alt="Hotel des Mille Collines" class="card-image">
+                            <div class="card-content">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 class="card-title">Hotel des Mille Collines</h3>
+                                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">
+                                            <i class="fas fa-map-marker-alt" style="margin-right: 0.25rem;"></i>
+                                            City Center, Kigali
+                                        </p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div class="card-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--text-secondary);">4.6 (534)</span>
+                                    </div>
+                                </div>
+                                
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                                    Historic 4-star hotel known for its role during the genocide, now offering comfortable accommodations with rich cultural heritage.
+                                </p>
+                                
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-utensils" style="margin-right: 0.25rem;"></i>Restaurant
+                                    </span>
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                                    </span>
+                                    <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                        <i class="fas fa-dumbbell" style="margin-right: 0.25rem;"></i>Fitness
+                                    </span>
+                                </div>
+                                
+                                <div class="card-footer">
+                                    <div>
+                                        <div class="card-price">280,000 FRW<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                        <div style="color: var(--green); font-size: 0.875rem;">
+                                            <i class="fas fa-check-circle" style="margin-right: 0.25rem;"></i>Free cancellation
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-outline btn-sm" onclick="viewHotelDetails('mille-collines')">
+                                            <i class="fas fa-info-circle"></i>
+                                            Details
+                                        </button>
+                                        <a href="booking.html?hotel=mille-collines" class="btn btn-primary btn-sm">
+                                            Book Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 3rem;">
+                        <button class="btn btn-outline btn-sm" onclick="previousPage()" id="prevBtn">
+                            <i class="fas fa-chevron-left"></i>
+                            Previous
+                        </button>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-sm" style="background-color: var(--primary-blue); color: white;">1</button>
+                            <button class="btn btn-outline btn-sm" onclick="goToPage(2)">2</button>
+                            <button class="btn btn-outline btn-sm" onclick="goToPage(3)">3</button>
+                            <span style="padding: 0 0.5rem; color: var(--text-secondary);">...</span>
+                            <button class="btn btn-outline btn-sm" onclick="goToPage(8)">8</button>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="nextPage()" id="nextBtn">
+                            Next
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <span>Classic Hotel</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Experience luxury beyond expectations at our world-class hotels and resorts.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Browse Hotels</a></li>
+                        <li><a href="rooms.html">Room Types</a></li>
+                        <li><a href="booking.html">Make a Reservation</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Hotel Management</a></li>
+                        <li><a href="#">Room Booking</a></li>
+                        <li><a href="#">Event Planning</a></li>
+                        <li><a href="#">Concierge Services</a></li>
+                        <li><a href="#">Loyalty Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +250 796334636</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> Classic hotel@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> 123 Luxury Ave, NY 10001</li>
+                        <li><i class="fas fa-clock" style="margin-right: 0.5rem;"></i> 24/7 Customer Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Classic Hotel Management. All rights reserved. | <a href="#" style="color: var(--primary-blue);">Privacy Policy</a> | <a href="#" style="color: var(--primary-blue);">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

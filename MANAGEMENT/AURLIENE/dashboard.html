@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Classic Hotel Management</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div style="padding:24px 20px 20px;border-bottom:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:40px;height:40px;background:var(--primary-blue);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-crown" style="color:#fff;font-size:18px;"></i>
+                </div>
+                <div>
+                    <h4 style="font-size:18px;color:var(--text-primary);line-height:1.1;">Classic Hotel</h4>
+                    <span style="font-size:11px;color:var(--text-muted);font-weight:500;">Hotel Management</span>
+                </div>
+            </div>
+        </div>
+
+        <nav style="flex:1;padding:12px 0;overflow-y:auto;">
+            <div style="padding:0 20px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);opacity:0.6;">Main</div>
+            <div class="nav-item active" onclick="window.location.href='dashboard.html'">
+                <i class="fas fa-th-large"></i> Dashboard
+            </div>
+            <div class="nav-item" onclick="window.location.href='rooms.html'">
+                <i class="fas fa-door-open"></i> Rooms
+            </div>
+            <div class="nav-item" onclick="window.location.href='bookings.html'">
+                <i class="fas fa-calendar-check"></i> Bookings
+            </div>
+            <div class="nav-item" onclick="window.location.href='guests.html'">
+                <i class="fas fa-users"></i> Guests
+            </div>
+
+            <div style="padding:16px 20px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);opacity:0.6;">Operations</div>
+            <div class="nav-item" onclick="window.location.href='housekeeping.html'">
+                <i class="fas fa-broom"></i> Housekeeping
+            </div>
+            <div class="nav-item" onclick="window.location.href='staff.html'">
+                <i class="fas fa-id-badge"></i> Staff
+            </div>
+            <div class="nav-item" onclick="window.location.href='finance.html'">
+                <i class="fas fa-chart-line"></i> Finance
+            </div>
+
+            <div style="padding:16px 20px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);opacity:0.6;">System</div>
+            <div class="nav-item" onclick="window.location.href='reports.html'">
+                <i class="fas fa-file-alt"></i> Reports
+            </div>
+            <div class="nav-item" onclick="window.location.href='settings.html'">
+                <i class="fas fa-cog"></i> Settings
+            </div>
+        </nav>
+
+        <div style="padding:16px 20px;border-top:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <img src="https://picsum.photos/seed/admin99/80/80.jpg" class="avatar" alt="Admin">
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Victoria Hale</div>
+                    <div style="font-size:11px;color:var(--text-muted);">General Manager</div>
+                </div>
+                <button style="background:none;border:none;color:var(--text-muted);cursor:pointer;padding:4px;" aria-label="Logout" onclick="doLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button id="mobileToggle" onclick="toggleSidebar()" style="display:none;position:fixed;top:16px;left:16px;z-index:60;width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--border);color:var(--text-primary);cursor:pointer;align-items:center;justify-content:center;">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header style="padding:16px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg-primary);backdrop-filter:blur(12px);position:sticky;top:0;z-index:30;">
+            <div style="display:flex;align-items:center;gap:16px;">
+                <div>
+                    <h2 style="font-size:20px;color:var(--text-primary);" id="pageTitle">Dashboard</h2>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="pageSubtitle">Welcome back, Victoria. Here's today's overview.</p>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div class="search-box" style="width:240px;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="input-field" placeholder="Search anything..." id="globalSearch" onkeyup="handleGlobalSearch(this.value)">
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button style="position:relative;width:40px;height:40px;border-radius:10px;background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-muted);cursor:pointer;" aria-label="Notifications" onclick="showToast('No new notifications','info')">
+                    <i class="fas fa-bell"></i>
+                    <span style="position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--red);border-radius:50%;border:2px solid var(--bg-primary);"></span>
+                </button>
+                <button style="position:relative;width:40px;height:40px;border-radius:10px;background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-muted);cursor:pointer;" aria-label="Bookings" onclick="showToast('3 new bookings','success')">
+                    <i class="fas fa-calendar"></i>
+                    <span style="position:absolute;top:6px;right:6px;background:var(--red);color:var(--white);font-size:10px;font-weight:600;padding:2px 4px;border-radius:10px;min-width:16px;text-align:center;">3</span>
+                </button>
+                <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;background:var(--bg-secondary);border:1px solid var(--border);">
+                    <div class="live-dot"></div>
+                    <span style="font-size:12px;color:var(--green);font-weight:600;">Live</span>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="doLogout()" title="Sign Out">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span style="margin-left: 6px;">Sign Out</span>
+                </button>
+            </div>
+        </header>
+
+        <main style="padding:28px 32px;position:relative;z-index:1;">
+
+            <!-- ==================== DASHBOARD ==================== -->
+            <section class="page-section active" id="page-dashboard">
+                <!-- Stat Cards -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px;">
+                    <div class="stat-card blue">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:var(--primary-blue-light);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-bed" style="color:var(--primary-blue);font-size:16px;"></i>
+                            </div>
+                            <span class="badge badge-success"><i class="fas fa-arrow-up" style="font-size:9px;"></i> 12%</span>
+                        </div>
+                        <div style="font-size:28px;font-weight:700;color:var(--text-primary);font-family:'DM Sans';">87%</div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Occupancy Rate</div>
+                        <div class="progress-bar" style="margin-top:12px;">
+                            <div class="progress-bar-fill" style="width:87%;background:var(--primary-blue);"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card green">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:var(--green-light);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-dollar-sign" style="color:var(--green);font-size:16px;"></i>
+                            </div>
+                            <span class="badge badge-success"><i class="fas fa-arrow-up" style="font-size:9px;"></i> 8.3%</span>
+                        </div>
+                        <div style="font-size:28px;font-weight:700;color:var(--text-primary);font-family:'DM Sans';">$48,290</div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Revenue This Month</div>
+                        <div class="progress-bar" style="margin-top:12px;">
+                            <div class="progress-bar-fill" style="width:72%;background:var(--green);"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card blue">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:var(--primary-blue-light);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-sign-in-alt" style="color:var(--primary-blue);font-size:16px;"></i>
+                            </div>
+                            <span class="badge badge-info">Today</span>
+                        </div>
+                        <div style="font-size:28px;font-weight:700;color:var(--text-primary);font-family:'DM Sans';">24</div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Check-ins Today</div>
+                        <div class="progress-bar" style="margin-top:12px;">
+                            <div class="progress-bar-fill" style="width:60%;background:var(--primary-blue);"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card red">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:var(--red-light);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-sign-out-alt" style="color:var(--red);font-size:16px;"></i>
+                            </div>
+                            <span class="badge badge-info">Today</span>
+                        </div>
+                        <div style="font-size:28px;font-weight:700;color:var(--text-primary);font-family:'DM Sans';">18</div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Check-outs Today</div>
+                        <div class="progress-bar" style="margin-top:12px;">
+                            <div class="progress-bar-fill" style="width:45%;background:var(--red);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:28px;">
+                    <!-- Revenue Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Revenue Overview</h3>
+                            <div class="tab-group">
+                                <button class="tab-btn active" onclick="updateRevenueChart('week')">Week</button>
+                                <button class="tab-btn" onclick="updateRevenueChart('month')">Month</button>
+                                <button class="tab-btn" onclick="updateRevenueChart('year')">Year</button>
+                            </div>
+                        </div>
+                        <div style="padding:20px;height:300px;position:relative;">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Room Status -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Room Status</h3>
+                            <button class="btn btn-sm btn-secondary" onclick="refreshRoomStatus()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div style="padding:20px;">
+                            <canvas id="roomStatusChart" style="max-height:250px;"></canvas>
+                            <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <span class="status-dot available"></span>
+                                    <span style="font-size:12px;color:var(--text-secondary);">Available (45)</span>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <span class="status-dot occupied"></span>
+                                    <span style="font-size:12px;color:var(--text-secondary);">Occupied (87)</span>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <span class="status-dot maintenance"></span>
+                                    <span style="font-size:12px;color:var(--text-secondary);">Maintenance (8)</span>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <span class="status-dot cleaning"></span>
+                                    <span style="font-size:12px;color:var(--text-secondary);">Cleaning (12)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings & Quick Actions -->
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;">
+                    <!-- Recent Bookings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Recent Bookings</h3>
+                            <a href="#" class="btn btn-sm btn-secondary">View All</a>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Guest</th>
+                                        <th>Room</th>
+                                        <th>Check-in</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div style="display:flex;align-items:center;gap:8px;">
+                                                <img src="https://picsum.photos/seed/guest1/40/40.jpg" class="avatar" alt="Guest">
+                                                <div>
+                                                    <div style="font-weight:500;color:var(--text-primary);">John Smith</div>
+                                                    <div style="font-size:11px;color:var(--text-muted);">john.smith@email.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <div style="font-weight:500;color:var(--text-primary);">Deluxe 201</div>
+                                                <div style="font-size:11px;color:var(--text-muted);">2 Guests</div>
+                                            </div>
+                                        </td>
+                                        <td>Dec 15, 2024</td>
+                                        <td><span class="badge badge-success">Confirmed</span></td>
+                                        <td>
+                                            <div style="display:flex;gap:8px;">
+                                                <button class="btn btn-sm btn-secondary" onclick="viewBooking(1)">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-secondary" onclick="editBooking(1)">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display:flex;align-items:center;gap:8px;">
+                                                <img src="https://picsum.photos/seed/guest2/40/40.jpg" class="avatar" alt="Guest">
+                                                <div>
+                                                    <div style="font-weight:500;color:var(--text-primary);">Sarah Johnson</div>
+                                                    <div style="font-size:11px;color:var(--text-muted);">sarah.j@email.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <div style="font-weight:500;color:var(--text-primary);">Suite 305</div>
+                                                <div style="font-size:11px;color:var(--text-muted);">3 Guests</div>
+                                            </div>
+                                        </td>
+                                        <td>Dec 15, 2024</td>
+                                        <td><span class="badge badge-warning">Pending</span></td>
+                                        <td>
+                                            <div style="display:flex;gap:8px;">
+                                                <button class="btn btn-sm btn-secondary" onclick="viewBooking(2)">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-secondary" onclick="editBooking(2)">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display:flex;align-items:center;gap:8px;">
+                                                <img src="https://picsum.photos/seed/guest3/40/40.jpg" class="avatar" alt="Guest">
+                                                <div>
+                                                    <div style="font-weight:500;color:var(--text-primary);">Michael Chen</div>
+                                                    <div style="font-size:11px;color:var(--text-muted);">m.chen@email.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <div style="font-weight:500;color:var(--text-primary);">Standard 102</div>
+                                                <div style="font-size:11px;color:var(--text-muted);">1 Guest</div>
+                                            </div>
+                                        </td>
+                                        <td>Dec 14, 2024</td>
+                                        <td><span class="badge badge-success">Checked In</span></td>
+                                        <td>
+                                            <div style="display:flex;gap:8px;">
+                                                <button class="btn btn-sm btn-secondary" onclick="viewBooking(3)">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-secondary" onclick="checkoutGuest(3)">
+                                                    <i class="fas fa-sign-out-alt"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div>
+                        <div class="card" style="margin-bottom:16px;">
+                            <div class="card-header">
+                                <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Quick Actions</h3>
+                            </div>
+                            <div style="padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                <button class="btn btn-secondary" style="height:60px;display:flex;flex-direction:column;gap:4px;" onclick="quickAction('newBooking')">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span style="font-size:12px;">New Booking</span>
+                                </button>
+                                <button class="btn btn-secondary" style="height:60px;display:flex;flex-direction:column;gap:4px;" onclick="quickAction('checkIn')">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <span style="font-size:12px;">Check In</span>
+                                </button>
+                                <button class="btn btn-secondary" style="height:60px;display:flex;flex-direction:column;gap:4px;" onclick="quickAction('checkOut')">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span style="font-size:12px;">Check Out</span>
+                                </button>
+                                <button class="btn btn-secondary" style="height:60px;display:flex;flex-direction:column;gap:4px;" onclick="quickAction('housekeeping')">
+                                    <i class="fas fa-broom"></i>
+                                    <span style="font-size:12px;">Housekeeping</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Notifications -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Notifications</h3>
+                                <button class="btn btn-sm btn-secondary" onclick="clearNotifications()">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            <div style="padding:20px;">
+                                <div style="display:flex;flex-direction:column;gap:12px;">
+                                    <div style="display:flex;align-items:start;gap:12px;padding:12px;background:var(--bg-secondary);border-radius:8px;">
+                                        <div style="width:8px;height:8px;background:var(--green);border-radius:50%;margin-top:4px;flex-shrink:0;"></div>
+                                        <div style="flex:1;">
+                                            <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:4px;">New booking received</div>
+                                            <div style="font-size:12px;color:var(--text-muted);">Deluxe Room - John Smith - 2 min ago</div>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex;align-items:start;gap:12px;padding:12px;background:var(--bg-secondary);border-radius:8px;">
+                                        <div style="width:8px;height:8px;background:var(--primary-blue);border-radius:50%;margin-top:4px;flex-shrink:0;"></div>
+                                        <div style="flex:1;">
+                                            <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:4px;">Room 201 needs cleaning</div>
+                                            <div style="font-size:12px;color:var(--text-muted);">Check-out completed - 15 min ago</div>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex;align-items:start;gap:12px;padding:12px;background:var(--bg-secondary);border-radius:8px;">
+                                        <div style="width:8px;height:8px;background:var(--warning);border-radius:50%;margin-top:4px;flex-shrink:0;"></div>
+                                        <div style="flex:1;">
+                                            <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:4px;">Maintenance required</div>
+                                            <div style="font-size:12px;color:var(--text-muted);">Room 305 - AC issue - 1 hour ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ROOMS PAGE ==================== -->
+            <section class="page-section" id="page-rooms">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                    <h2 style="font-size:24px;color:var(--text-primary);">Room Management</h2>
+                    <button class="btn btn-primary" onclick="addNewRoom()">
+                        <i class="fas fa-plus"></i> Add Room
+                    </button>
+                </div>
+
+                <!-- Room Filters -->
+                <div class="card" style="margin-bottom:24px;">
+                    <div style="padding:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:end;">
+                        <div style="flex:1;min-width:200px;">
+                            <label style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;display:block;">Search Rooms</label>
+                            <input type="text" class="input-field" placeholder="Room number or type..." onkeyup="filterRooms(this.value)">
+                        </div>
+                        <div style="min-width:150px;">
+                            <label style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;display:block;">Status</label>
+                            <select class="input-field" onchange="filterByStatus(this.value)">
+                                <option value="">All Status</option>
+                                <option value="available">Available</option>
+                                <option value="occupied">Occupied</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="cleaning">Cleaning</option>
+                            </select>
+                        </div>
+                        <div style="min-width:150px;">
+                            <label style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;display:block;">Floor</label>
+                            <select class="input-field" onchange="filterByFloor(this.value)">
+                                <option value="">All Floors</option>
+                                <option value="1">Floor 1</option>
+                                <option value="2">Floor 2</option>
+                                <option value="3">Floor 3</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetRoomFilters()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room Grid -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;" id="roomGrid">
+                    <!-- Room cards will be dynamically generated here -->
+                </div>
+            </section>
+
+            <!-- ==================== BOOKINGS PAGE ==================== -->
+            <section class="page-section" id="page-bookings">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                    <h2 style="font-size:24px;color:var(--text-primary);">Booking Management</h2>
+                    <button class="btn btn-primary" onclick="createNewBooking()">
+                        <i class="fas fa-plus"></i> New Booking
+                    </button>
+                </div>
+
+                <!-- Booking Filters -->
+                <div class="card" style="margin-bottom:24px;">
+                    <div style="padding:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:end;">
+                        <div style="flex:1;min-width:200px;">
+                            <label style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;display:block;">Search Bookings</label>
+                            <input type="text" class="input-field" placeholder="Guest name or booking ID..." onkeyup="searchBookings(this.value)">
+                        </div>
+                        <div style="min-width:150px;">
+                            <label style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;display:block;">Status</label>
+                            <select class="input-field" onchange="filterBookingsByStatus(this.value)">
+                                <option value="">All Status</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="pending">Pending</option>
+                                <option value="checked-in">Checked In</option>
+                                <option value="checked-out">Checked Out</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div style="min-width:150px;">
+                            <label style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;display:block;">Date Range</label>
+                            <select class="input-field" onchange="filterBookingsByDate(this.value)">
+                                <option value="">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetBookingFilters()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Booking Stats -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
+                    <div class="stat-card blue">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">156</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Total Bookings</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">87</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Confirmed</div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">24</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Pending</div>
+                    </div>
+                    <div class="stat-card red">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">12</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Cancelled</div>
+                    </div>
+                </div>
+
+                <!-- Bookings Table -->
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <!-- Bookings will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== GUESTS PAGE ==================== -->
+            <section class="page-section" id="page-guests">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                    <h2 style="font-size:24px;color:var(--text-primary);">Guest Management</h2>
+                    <button class="btn btn-primary" onclick="addNewGuest()">
+                        <i class="fas fa-user-plus"></i> Add Guest
+                    </button>
+                </div>
+
+                <!-- Guest Filters -->
+                <div class="card" style="margin-bottom:24px;">
+                    <div style="padding:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:end;">
+                        <div style="flex:1;min-width:200px;">
+                            <label style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;display:block;">Search Guests</label>
+                            <input type="text" class="input-field" placeholder="Name, email, or phone..." onkeyup="searchGuests(this.value)">
+                        </div>
+                        <div style="min-width:150px;">
+                            <label style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;display:block;">Status</label>
+                            <select class="input-field" onchange="filterGuestsByStatus(this.value)">
+                                <option value="">All Guests</option>
+                                <option value="current">Current Guests</option>
+                                <option value="past">Past Guests</option>
+                                <option value="vip">VIP Guests</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetGuestFilters()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guest Stats -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
+                    <div class="stat-card blue">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">1,247</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Total Guests</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">87</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Current Guests</div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">23</div>
+                        <div style="font-size:12px;color:var(--text-muted);">VIP Guests</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">4.8</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Avg Rating</div>
+                    </div>
+                </div>
+
+                <!-- Guests Table -->
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Guest</th>
+                                    <th>Contact</th>
+                                    <th>Membership</th>
+                                    <th>Total Stays</th>
+                                    <th>Last Visit</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guestsTableBody">
+                                <!-- Guests will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== HOUSEKEEPING PAGE ==================== -->
+            <section class="page-section" id="page-housekeeping">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                    <h2 style="font-size:24px;color:var(--text-primary);">Housekeeping Management</h2>
+                    <button class="btn btn-primary" onclick="assignCleaningTask()">
+                        <i class="fas fa-tasks"></i> Assign Task
+                    </button>
+                </div>
+
+                <!-- Housekeeping Overview -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
+                    <div class="stat-card green">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">45</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Clean Rooms</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">12</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Needs Cleaning</div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">8</div>
+                        <div style="font-size:12px;color:var(--text-muted);">In Progress</div>
+                    </div>
+                    <div class="stat-card red">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">3</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Maintenance</div>
+                    </div>
+                </div>
+
+                <!-- Cleaning Schedule -->
+                <div class="card" style="margin-bottom:24px;">
+                    <div class="card-header">
+                        <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Today's Cleaning Schedule</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="refreshCleaningSchedule()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div style="padding:20px;">
+                        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;" id="cleaningTasksGrid">
+                            <!-- Cleaning tasks will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Staff Assignment -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Housekeeping Staff</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="viewStaffSchedule()">
+                            <i class="fas fa-calendar"></i> Schedule
+                        </button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Staff Member</th>
+                                    <th>Shift</th>
+                                    <th>Assigned Rooms</th>
+                                    <th>Completed</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="housekeepingStaffTable">
+                                <!-- Staff will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== STAFF PAGE ==================== -->
+            <section class="page-section" id="page-staff">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                    <h2 style="font-size:24px;color:var(--text-primary);">Staff Management</h2>
+                    <button class="btn btn-primary" onclick="addNewStaff()">
+                        <i class="fas fa-user-plus"></i> Add Staff
+                    </button>
+                </div>
+
+                <!-- Staff Overview -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
+                    <div class="stat-card blue">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">48</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Total Staff</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">42</div>
+                        <div style="font-size:12px;color:var(--text-muted);">On Duty</div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">6</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Off Duty</div>
+                    </div>
+                    <div class="stat-card red">
+                        <div style="font-size:24px;font-weight:700;color:var(--text-primary);">2</div>
+                        <div style="font-size:12px;color:var(--text-muted);">On Leave</div>
+                    </div>
+                </div>
+
+                <!-- Department Breakdown -->
+                <div class="card" style="margin-bottom:24px;">
+                    <div class="card-header">
+                        <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Department Overview</h3>
+                    </div>
+                    <div style="padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+                        <div style="text-align:center;padding:16px;background:var(--bg-secondary);border-radius:8px;">
+                            <i class="fas fa-concierge-bell" style="font-size:24px;color:var(--primary-blue);margin-bottom:8px;"></i>
+                            <div style="font-size:18px;font-weight:600;color:var(--text-primary);">Front Desk</div>
+                            <div style="font-size:14px;color:var(--text-muted);">12 Staff</div>
+                        </div>
+                        <div style="text-align:center;padding:16px;background:var(--bg-secondary);border-radius:8px;">
+                            <i class="fas fa-broom" style="font-size:24px;color:var(--green);margin-bottom:8px;"></i>
+                            <div style="font-size:18px;font-weight:600;color:var(--text-primary);">Housekeeping</div>
+                            <div style="font-size:14px;color:var(--text-muted);">15 Staff</div>
+                        </div>
+                        <div style="text-align:center;padding:16px;background:var(--bg-secondary);border-radius:8px;">
+                            <i class="fas fa-utensils" style="font-size:24px;color:var(--warning);margin-bottom:8px;"></i>
+                            <div style="font-size:18px;font-weight:600;color:var(--text-primary);">Restaurant</div>
+                            <div style="font-size:14px;color:var(--text-muted);">8 Staff</div>
+                        </div>
+                        <div style="text-align:center;padding:16px;background:var(--bg-secondary);border-radius:8px;">
+                            <i class="fas fa-tools" style="font-size:24px;color:var(--red);margin-bottom:8px;"></i>
+                            <div style="font-size:18px;font-weight:600;color:var(--text-primary);">Maintenance</div>
+                            <div style="font-size:14px;color:var(--text-muted);">6 Staff</div>
+                        </div>
+                        <div style="text-align:center;padding:16px;background:var(--bg-secondary);border-radius:8px;">
+                            <i class="fas fa-shield-alt" style="font-size:24px;color:var(--primary-blue);margin-bottom:8px;"></i>
+                            <div style="font-size:18px;font-weight:600;color:var(--text-primary);">Security</div>
+                            <div style="font-size:14px;color:var(--text-muted);">7 Staff</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Staff Directory -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Staff Directory</h3>
+                        <div style="display:flex;gap:8px;">
+                            <input type="text" class="input-field" placeholder="Search staff..." style="width:200px;" onkeyup="searchStaff(this.value)">
+                            <button class="btn btn-sm btn-secondary" onclick="exportStaffList()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Shift</th>
+                                    <th>Status</th>
+                                    <th>Contact</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody">
+                                <!-- Staff will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== FINANCE PAGE ==================== -->
+            <section class="page-section" id="page-finance">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                    <h2 style="font-size:24px;color:var(--text-primary);">Finance Overview</h2>
+                    <div style="display:flex;gap:12px;">
+                        <button class="btn btn-secondary" onclick="exportFinancialReport()">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                        <button class="btn btn-primary" onclick="generateInvoice()">
+                            <i class="fas fa-file-invoice"></i> New Invoice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Financial Summary -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:24px;">
+                    <div class="stat-card green">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:var(--green-light);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-dollar-sign" style="color:var(--green);font-size:16px;"></i>
+                            </div>
+                            <span class="badge badge-success"><i class="fas fa-arrow-up" style="font-size:9px;"></i> 12.5%</span>
+                        </div>
+                        <div style="font-size:28px;font-weight:700;color:var(--text-primary);">$48,290</div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Monthly Revenue</div>
+                    </div>
+
+                    <div class="stat-card red">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:var(--red-light);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-credit-card" style="color:var(--red);font-size:16px;"></i>
+                            </div>
+                            <span class="badge badge-danger"><i class="fas fa-arrow-up" style="font-size:9px;"></i> 8.2%</span>
+                        </div>
+                        <div style="font-size:28px;font-weight:700;color:var(--text-primary);">$18,450</div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Monthly Expenses</div>
+                    </div>
+
+                    <div class="stat-card blue">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:var(--primary-blue-light);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-chart-line" style="color:var(--primary-blue);font-size:16px;"></i>
+                            </div>
+                            <span class="badge badge-success"><i class="fas fa-arrow-up" style="font-size:9px;"></i> 15.3%</span>
+                        </div>
+                        <div style="font-size:28px;font-weight:700;color:var(--text-primary);">$29,840</div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Net Profit</div>
+                    </div>
+
+                    <div class="stat-card yellow">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:var(--warning-light);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-hand-holding-usd" style="color:var(--warning);font-size:16px;"></i>
+                            </div>
+                            <span class="badge badge-info">Outstanding</span>
+                        </div>
+                        <div style="font-size:28px;font-weight:700;color:var(--text-primary);">$12,680</div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Pending Payments</div>
+                    </div>
+                </div>
+
+                <!-- Revenue Chart -->
+                <div class="card" style="margin-bottom:24px;">
+                    <div class="card-header">
+                        <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Revenue Trend</h3>
+                        <div class="tab-group">
+                            <button class="tab-btn active" onclick="updateFinanceChart('week')">Week</button>
+                            <button class="tab-btn" onclick="updateFinanceChart('month')">Month</button>
+                            <button class="tab-btn" onclick="updateFinanceChart('year')">Year</button>
+                        </div>
+                    </div>
+                    <div style="padding:20px;height:300px;position:relative;">
+                        <canvas id="financeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Recent Transactions</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="viewAllTransactions()">
+                            View All
+                        </button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody">
+                                <!-- Transactions will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== REPORTS PAGE ==================== -->
+            <section class="page-section" id="page-reports">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                    <h2 style="font-size:24px;color:var(--text-primary);">Reports & Analytics</h2>
+                    <button class="btn btn-primary" onclick="generateCustomReport()">
+                        <i class="fas fa-chart-bar"></i> Generate Report
+                    </button>
+                </div>
+
+                <!-- Quick Reports -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
+                    <div class="card" style="cursor:pointer;" onclick="generateReport('occupancy')">
+                        <div style="padding:20px;text-align:center;">
+                            <i class="fas fa-bed" style="font-size:32px;color:var(--primary-blue);margin-bottom:12px;"></i>
+                            <h4 style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">Occupancy Report</h4>
+                            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Room occupancy rates and trends</p>
+                            <button class="btn btn-sm btn-secondary">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="cursor:pointer;" onclick="generateReport('revenue')">
+                        <div style="padding:20px;text-align:center;">
+                            <i class="fas fa-dollar-sign" style="font-size:32px;color:var(--green);margin-bottom:12px;"></i>
+                            <h4 style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">Revenue Report</h4>
+                            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Financial performance analysis</p>
+                            <button class="btn btn-sm btn-secondary">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="cursor:pointer;" onclick="generateReport('guests')">
+                        <div style="padding:20px;text-align:center;">
+                            <i class="fas fa-users" style="font-size:32px;color:var(--warning);margin-bottom:12px;"></i>
+                            <h4 style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">Guest Analytics</h4>
+                            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Guest demographics and behavior</p>
+                            <button class="btn btn-sm btn-secondary">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="cursor:pointer;" onclick="generateReport('staff')">
+                        <div style="padding:20px;text-align:center;">
+                            <i class="fas fa-id-badge" style="font-size:32px;color:var(--red);margin-bottom:12px;"></i>
+                            <h4 style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">Staff Performance</h4>
+                            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Employee productivity metrics</p>
+                            <button class="btn btn-sm btn-secondary">Generate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scheduled Reports -->
+                <div class="card" style="margin-bottom:24px;">
+                    <div class="card-header">
+                        <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Scheduled Reports</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="scheduleNewReport()">
+                            <i class="fas fa-plus"></i> Schedule
+                        </button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Report Name</th>
+                                    <th>Type</th>
+                                    <th>Frequency</th>
+                                    <th>Last Generated</th>
+                                    <th>Next Run</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scheduledReportsTable">
+                                <!-- Scheduled reports will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Report History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 style="font-size:16px;font-weight:600;color:var(--text-primary);">Recent Reports</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="refreshReportHistory()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Report Name</th>
+                                    <th>Generated</th>
+                                    <th>Generated By</th>
+                                    <th>Format</th>
+                                    <th>Size</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportHistoryTable">
+                                <!-- Report history will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box" id="modalBox">
+            <!-- Modal content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

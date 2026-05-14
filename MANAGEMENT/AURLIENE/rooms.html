@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms - Classic Hotel Management</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <span>Classic Hotel</span>
+                </div>
+
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="hotels.html" class="nav-link">Hotels</a></li>
+                        <li><a href="rooms.html" class="nav-link active">Rooms</a></li>
+                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    
+                    <button class="notification-badge" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    
+                    <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+                    
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="height: 40vh; min-height: 300px; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/KCC.jfif') center/cover;">
+        <div class="hero-content">
+            <h1 class="hero-title">Luxury Rooms & Suites</h1>
+            <p class="hero-subtitle">Choose from our selection of premium accommodations</p>
+        </div>
+    </section>
+
+    <!-- Room Type Filters -->
+    <section class="section" style="background-color: var(--bg-secondary); padding: 2rem 0;">
+        <div class="container">
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="filterRooms('all')">All Rooms</button>
+                <button class="btn btn-outline" onclick="filterRooms('standard')">Standard</button>
+                <button class="btn btn-outline" onclick="filterRooms('deluxe')">Deluxe</button>
+                <button class="btn btn-outline" onclick="filterRooms('suite')">Suites</button>
+                <button class="btn btn-outline" onclick="filterRooms('presidential')">Presidential</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Grid Section -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Available Rooms</h2>
+                <p class="section-subtitle">Each room is designed to provide maximum comfort and luxury</p>
+            </div>
+
+            <div class="grid grid-cols-3" id="roomsGrid">
+                <!-- Standard Room -->
+                <div class="card room-card" data-type="standard">
+                    <div style="position: relative;">
+                        <img src="images/📍 kicukiro.jfif" alt="Standard Room" class="card-image">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background-color: var(--primary-blue); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">
+                            Standard
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Standard Room</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Comfortable and elegant room with modern amenities perfect for business or leisure travelers.
+                        </p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bed"></i>
+                                <span>1 Queen Bed</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-users"></i>
+                                <span>2 Guests</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <span>25 m²</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bath"></i>
+                                <span>Private Bath</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-tv" style="margin-right: 0.25rem;"></i>Smart TV
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-snowflake" style="margin-right: 0.25rem;"></i>Air Conditioning
+                            </span>
+                        </div>
+
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">$150<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                                    <i class="fas fa-check-circle" style="color: var(--green); margin-right: 0.25rem;"></i>Available
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-outline btn-sm" onclick="viewRoomDetails('standard')">
+                                    <i class="fas fa-eye"></i>
+                                    View
+                                </button>
+                                <a href="booking.html?room=standard" class="btn btn-primary btn-sm">
+                                    Book Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deluxe Room -->
+                <div class="card room-card" data-type="deluxe">
+                    <div style="position: relative;">
+                        <img src="images/Radisson - Rwanda.jfif" alt="Deluxe Room" class="card-image">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background-color: var(--green); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">
+                            Deluxe
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Deluxe Room</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Spacious room with premium furnishings, city views, and enhanced amenities for a luxurious stay.
+                        </p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bed"></i>
+                                <span>1 King Bed</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-users"></i>
+                                <span>2 Guests</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <span>35 m²</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bath"></i>
+                                <span>Marble Bath</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-tv" style="margin-right: 0.25rem;"></i>Smart TV
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-coffee" style="margin-right: 0.25rem;"></i>Coffee Maker
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-city" style="margin-right: 0.25rem;"></i>City View
+                            </span>
+                        </div>
+
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">$220<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                                    <i class="fas fa-check-circle" style="color: var(--green); margin-right: 0.25rem;"></i>Available
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-outline btn-sm" onclick="viewRoomDetails('deluxe')">
+                                    <i class="fas fa-eye"></i>
+                                    View
+                                </button>
+                                <a href="booking.html?room=deluxe" class="btn btn-primary btn-sm">
+                                    Book Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Suite -->
+                <div class="card room-card" data-type="suite">
+                    <div style="position: relative;">
+                        <img src="images/Rwanda 🇷🇼.jfif" alt="Executive Suite" class="card-image">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background-color: var(--primary-blue-dark); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">
+                            Suite
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Executive Suite</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Elegant suite with separate living area, workspace, and panoramic city views for ultimate comfort.
+                        </p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bed"></i>
+                                <span>1 King Bed</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-users"></i>
+                                <span>3 Guests</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <span>55 m²</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bathrooms</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-couch" style="margin-right: 0.25rem;"></i>Living Area
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-briefcase" style="margin-right: 0.25rem;"></i>Workspace
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-city" style="margin-right: 0.25rem;"></i>Panoramic View
+                            </span>
+                        </div>
+
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">$380<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                                    <i class="fas fa-check-circle" style="color: var(--green); margin-right: 0.25rem;"></i>Available
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-outline btn-sm" onclick="viewRoomDetails('executive-suite')">
+                                    <i class="fas fa-eye"></i>
+                                    View
+                                </button>
+                                <a href="booking.html?room=executive-suite" class="btn btn-primary btn-sm">
+                                    Book Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Suite -->
+                <div class="card room-card" data-type="suite">
+                    <div style="position: relative;">
+                        <img src="images/KCC.jfif" alt="Family Suite" class="card-image">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background-color: var(--primary-blue-dark); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">
+                            Suite
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Family Suite</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Spacious two-bedroom suite perfect for families with children, featuring separate living and dining areas.
+                        </p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bed"></i>
+                                <span>2 Bedrooms</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-users"></i>
+                                <span>5 Guests</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <span>75 m²</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bathrooms</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-utensils" style="margin-right: 0.25rem;"></i>Kitchenette
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-couch" style="margin-right: 0.25rem;"></i>Living Area
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-child" style="margin-right: 0.25rem;"></i>Kid-Friendly
+                            </span>
+                        </div>
+
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">$450<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                                    <i class="fas fa-check-circle" style="color: var(--green); margin-right: 0.25rem;"></i>Available
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-outline btn-sm" onclick="viewRoomDetails('family-suite')">
+                                    <i class="fas fa-eye"></i>
+                                    View
+                                </button>
+                                <a href="booking.html?room=family-suite" class="btn btn-primary btn-sm">
+                                    Book Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Honeymoon Suite -->
+                <div class="card room-card" data-type="suite">
+                    <div style="position: relative;">
+                        <img src="images/📍 kicukiro.jfif" alt="Honeymoon Suite" class="card-image">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background-color: #e91e63; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">
+                            Honeymoon
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Honeymoon Suite</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Romantic suite with private terrace, jacuzzi, and breathtaking views for an unforgettable getaway.
+                        </p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bed"></i>
+                                <span>1 King Bed</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-users"></i>
+                                <span>2 Guests</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <span>60 m²</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bath"></i>
+                                <span>Luxury Bath</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-hot-tub" style="margin-right: 0.25rem;"></i>Jacuzzi
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-wine-glass" style="margin-right: 0.25rem;"></i>Champagne
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-balcony" style="margin-right: 0.25rem;"></i>Private Terrace
+                            </span>
+                        </div>
+
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">$580<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                                    <i class="fas fa-check-circle" style="color: var(--green); margin-right: 0.25rem;"></i>Available
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-outline btn-sm" onclick="viewRoomDetails('honeymoon-suite')">
+                                    <i class="fas fa-eye"></i>
+                                    View
+                                </button>
+                                <a href="booking.html?room=honeymoon-suite" class="btn btn-primary btn-sm">
+                                    Book Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presidential Suite -->
+                <div class="card room-card" data-type="presidential">
+                    <div style="position: relative;">
+                        <img src="images/Radisson - Rwanda.jfif" alt="Presidential Suite" class="card-image">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background: linear-gradient(135deg, #FFD700, #FFA500); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">
+                            Presidential
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Presidential Suite</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            The pinnacle of luxury with expansive living spaces, private elevator, and dedicated butler service.
+                        </p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bed"></i>
+                                <span>3 Bedrooms</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-users"></i>
+                                <span>6 Guests</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <span>120 m²</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <i class="fas fa-bath"></i>
+                                <span>3 Bathrooms</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-wifi" style="margin-right: 0.25rem;"></i>Free WiFi
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-concierge-bell" style="margin-right: 0.25rem;"></i>Butler Service
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-elevator" style="margin-right: 0.25rem;"></i>Private Elevator
+                            </span>
+                            <span style="background-color: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-swimming-pool" style="margin-right: 0.25rem;"></i>Private Pool
+                            </span>
+                        </div>
+
+                        <div class="card-footer">
+                            <div>
+                                <div class="card-price">$1,200<span style="font-size: 0.875rem; color: var(--text-muted);">/night</span></div>
+                                <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                                    <i class="fas fa-check-circle" style="color: var(--green); margin-right: 0.25rem;"></i>Available
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-outline btn-sm" onclick="viewRoomDetails('presidential')">
+                                    <i class="fas fa-eye"></i>
+                                    View
+                                </button>
+                                <a href="booking.html?room=presidential" class="btn btn-primary btn-sm">
+                                    Book Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="section" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Room Amenities</h2>
+                <p class="section-subtitle">Every room includes these premium amenities</p>
+            </div>
+
+            <div class="grid grid-cols-4">
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 60px; height: 60px; background: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                        <i class="fas fa-wifi" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">High-Speed WiFi</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">Complimentary high-speed internet in all rooms</p>
+                </div>
+
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 60px; height: 60px; background: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                        <i class="fas fa-tv" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">Smart TV</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">55-inch 4K Smart TV with streaming services</p>
+                </div>
+
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 60px; height: 60px; background: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                        <i class="fas fa-snowflake" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">Climate Control</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">Individual air conditioning and heating system</p>
+                </div>
+
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 60px; height: 60px; background: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                        <i class="fas fa-shield-alt" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">Safe & Security</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">In-room safe and 24/7 security service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <span>Classic Hotel</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Experience luxury beyond expectations at our world-class hotels and resorts.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Browse Hotels</a></li>
+                        <li><a href="rooms.html">Room Types</a></li>
+                        <li><a href="booking.html">Make a Reservation</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Hotel Management</a></li>
+                        <li><a href="#">Room Booking</a></li>
+                        <li><a href="#">Event Planning</a></li>
+                        <li><a href="#">Concierge Services</a></li>
+                        <li><a href="#">Loyalty Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +250 796334636</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> Classic hotel@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> 123 Luxury Ave, NY 10001</li>
+                        <li><i class="fas fa-clock" style="margin-right: 0.5rem;"></i> 24/7 Customer Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Classic Hotel Management. All rights reserved. | <a href="#" style="color: var(--primary-blue);">Privacy Policy</a> | <a href="#" style="color: var(--primary-blue);">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

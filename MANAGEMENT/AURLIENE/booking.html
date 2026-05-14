@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking - Classic Hotel Management</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <span>Classic Hotel</span>
+                </div>
+
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="hotels.html" class="nav-link">Hotels</a></li>
+                        <li><a href="rooms.html" class="nav-link">Rooms</a></li>
+                        <li><a href="about.html" class="nav-link">About</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    
+                    <button class="notification-badge" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    
+                    <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+                    
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="height: 30vh; min-height: 250px; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://picsum.photos/seed/booking-hero/1920/400.jpg') center/cover;">
+        <div class="hero-content">
+            <h1 class="hero-title">Complete Your Booking</h1>
+            <p style="font-size: 1.1rem;">Reserve your luxury accommodation</p>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="section">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                
+                <!-- Booking Form -->
+                <main class="booking-form">
+                    <div class="card">
+                        <div class="card-content">
+                            <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Guest Information</h2>
+                            
+                            <form id="bookingForm">
+                                <!-- Personal Information -->
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--text-primary);">Personal Details</h3>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                        <div class="form-group">
+                                            <label class="form-label" for="firstName">First Name *</label>
+                                            <input 
+                                                type="text" 
+                                                id="firstName" 
+                                                class="form-input" 
+                                                placeholder="John"
+                                                required
+                                            >
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="lastName">Last Name *</label>
+                                            <input 
+                                                type="text" 
+                                                id="lastName" 
+                                                class="form-input" 
+                                                placeholder="Doe"
+                                                required
+                                            >
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                        <div class="form-group">
+                                            <label class="form-label" for="email">Email Address *</label>
+                                            <input 
+                                                type="email" 
+                                                id="email" 
+                                                class="form-input" 
+                                                placeholder="john.doe@example.com"
+                                                required
+                                            >
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="phone">Phone Number *</label>
+                                            <input 
+                                                type="tel" 
+                                                id="phone" 
+                                                class="form-input" 
+                                                placeholder="+1 (555) 123-4567"
+                                                required
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Booking Details -->
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--text-primary);">Booking Details</h3>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                        <div class="form-group">
+                                            <label class="form-label" for="hotel">Hotel *</label>
+                                            <select id="hotel" class="form-input" required>
+                                                <option value="">Select a hotel</option>
+                                                <option value="plaza-hotel">Plaza Hotel - New York</option>
+                                                <option value="beach-resort">Tropical Beach Resort - Miami</option>
+                                                <option value="mountain-lodge">Mountain View Lodge - Colorado</option>
+                                                <option value="business-hotel">Executive Business Hotel - Chicago</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="roomType">Room Type *</label>
+                                            <select id="roomType" class="form-input" required>
+                                                <option value="">Select room type</option>
+                                                <option value="standard">Standard Room - $150/night</option>
+                                                <option value="deluxe">Deluxe Room - $220/night</option>
+                                                <option value="executive-suite">Executive Suite - $380/night</option>
+                                                <option value="family-suite">Family Suite - $450/night</option>
+                                                <option value="honeymoon-suite">Honeymoon Suite - $580/night</option>
+                                                <option value="presidential">Presidential Suite - $1,200/night</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                                        <div class="form-group">
+                                            <label class="form-label" for="checkIn">Check-in Date *</label>
+                                            <input 
+                                                type="date" 
+                                                id="checkIn" 
+                                                class="form-input"
+                                                required
+                                            >
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="checkOut">Check-out Date *</label>
+                                            <input 
+                                                type="date" 
+                                                id="checkOut" 
+                                                class="form-input"
+                                                required
+                                            >
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="guests">Number of Guests *</label>
+                                            <select id="guests" class="form-input" required>
+                                                <option value="1">1 Guest</option>
+                                                <option value="2">2 Guests</option>
+                                                <option value="3">3 Guests</option>
+                                                <option value="4">4 Guests</option>
+                                                <option value="5">5 Guests</option>
+                                                <option value="6+">6+ Guests</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Special Requests -->
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--text-primary);">Special Requests</h3>
+                                    <div class="form-group">
+                                        <label class="form-label" for="specialRequests">Any special requirements or preferences?</label>
+                                        <textarea 
+                                            id="specialRequests" 
+                                            class="form-input" 
+                                            rows="4" 
+                                            placeholder="e.g., Late check-in, room on higher floor, allergy considerations..."
+                                        ></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Payment Information -->
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--text-primary);">Payment Information</h3>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                        <div class="form-group">
+                                            <label class="form-label" for="cardNumber">Card Number *</label>
+                                            <input 
+                                                type="text" 
+                                                id="cardNumber" 
+                                                class="form-input" 
+                                                placeholder="1234 5678 9012 3456"
+                                                maxlength="19"
+                                                required
+                                            >
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="cardName">Cardholder Name *</label>
+                                            <input 
+                                                type="text" 
+                                                id="cardName" 
+                                                class="form-input" 
+                                                placeholder="John Doe"
+                                                required
+                                            >
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                                        <div class="form-group">
+                                            <label class="form-label" for="expiryMonth">Expiry Month *</label>
+                                            <select id="expiryMonth" class="form-input" required>
+                                                <option value="">MM</option>
+                                                <option value="01">01</option>
+                                                <option value="02">02</option>
+                                                <option value="03">03</option>
+                                                <option value="04">04</option>
+                                                <option value="05">05</option>
+                                                <option value="06">06</option>
+                                                <option value="07">07</option>
+                                                <option value="08">08</option>
+                                                <option value="09">09</option>
+                                                <option value="10">10</option>
+                                                <option value="11">11</option>
+                                                <option value="12">12</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="expiryYear">Expiry Year *</label>
+                                            <select id="expiryYear" class="form-input" required>
+                                                <option value="">YY</option>
+                                                <option value="24">24</option>
+                                                <option value="25">25</option>
+                                                <option value="26">26</option>
+                                                <option value="27">27</option>
+                                                <option value="28">28</option>
+                                                <option value="29">29</option>
+                                                <option value="30">30</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="cvv">CVV *</label>
+                                            <input 
+                                                type="text" 
+                                                id="cvv" 
+                                                class="form-input" 
+                                                placeholder="123"
+                                                maxlength="4"
+                                                required
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Terms and Conditions -->
+                                <div style="margin-bottom: 2rem;">
+                                    <label style="display: flex; align-items: start; gap: 0.75rem; cursor: pointer;">
+                                        <input type="checkbox" id="terms" required style="margin-top: 0.25rem;">
+                                        <span style="font-size: 0.875rem; color: var(--text-secondary);">
+                                            I agree to the <a href="#" style="color: var(--primary-blue);">Terms and Conditions</a> and <a href="#" style="color: var(--primary-blue);">Privacy Policy</a>. I understand that this booking is subject to availability and cancellation policies.
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                                    <i class="fas fa-check-circle"></i>
+                                    Complete Booking
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Booking Summary -->
+                <aside class="booking-summary">
+                    <div class="card" style="position: sticky; top: 100px;">
+                        <div class="card-content">
+                            <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem;">Booking Summary</h3>
+                            
+                            <!-- Hotel Info -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <img src="https://picsum.photos/seed/hotel-summary/300/200.jpg" alt="Hotel" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+                                <h4 id="summaryHotelName" style="font-size: 1.125rem; margin-bottom: 0.5rem;">Select a hotel</h4>
+                                <p id="summaryRoomType" style="color: var(--text-secondary); font-size: 0.875rem;">Room type will be shown here</p>
+                            </div>
+
+                            <!-- Booking Details -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Check-in:</span>
+                                    <span id="summaryCheckIn" style="font-weight: 600;">--</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Check-out:</span>
+                                    <span id="summaryCheckOut" style="font-weight: 600;">--</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Guests:</span>
+                                    <span id="summaryGuests" style="font-weight: 600;">--</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Nights:</span>
+                                    <span id="summaryNights" style="font-weight: 600;">--</span>
+                                </div>
+                            </div>
+
+                            <!-- Price Breakdown -->
+                            <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Room Rate:</span>
+                                    <span id="summaryRoomRate">$0</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--text-secondary);">Taxes & Fees:</span>
+                                    <span id="summaryTaxes">$0</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                    <span style="color: var(--green);">
+                                        <i class="fas fa-tag" style="margin-right: 0.25rem;"></i>Discount:
+                                    </span>
+                                    <span id="summaryDiscount" style="color: var(--green);">-$0</span>
+                                </div>
+                            </div>
+
+                            <!-- Total -->
+                            <div style="border-top: 2px solid var(--primary-blue); padding-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 1.125rem; font-weight: 600;">Total Amount:</span>
+                                    <span id="summaryTotal" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-blue);">$0</span>
+                                </div>
+                            </div>
+
+                            <!-- Cancellation Policy -->
+                            <div style="margin-top: 1.5rem; padding: 1rem; background-color: var(--bg-tertiary); border-radius: 8px;">
+                                <h4 style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary);">
+                                    <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>Cancellation Policy
+                                </h4>
+                                <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">
+                                    Free cancellation up to 24 hours before check-in. After that, the first night is non-refundable.
+                                </p>
+                            </div>
+
+                            <!-- Guarantee Badge -->
+                            <div style="margin-top: 1rem; text-align: center;">
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: var(--green); font-size: 0.875rem; font-weight: 600;">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Secure Booking Guaranteed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <span>Classic Hotel</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Experience luxury beyond expectations at our world-class hotels and resorts.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.25rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Browse Hotels</a></li>
+                        <li><a href="rooms.html">Room Types</a></li>
+                        <li><a href="booking.html">Make a Reservation</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Hotel Management</a></li>
+                        <li><a href="#">Room Booking</a></li>
+                        <li><a href="#">Event Planning</a></li>
+                        <li><a href="#">Concierge Services</a></li>
+                        <li><a href="#">Loyalty Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +250 796334636</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> Classic hotel@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> 123 Luxury Ave, NY 10001</li>
+                        <li><i class="fas fa-clock" style="margin-right: 0.5rem;"></i> 24/7 Customer Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Classic Hotel Management. All rights reserved. | <a href="#" style="color: var(--primary-blue);">Privacy Policy</a> | <a href="#" style="color: var(--primary-blue);">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
